@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Offers</h2>
+
+{% for o in offers %}
+<div class="card">
+
+    <h3>{{ o.service.title }}</h3>
+    <p>Your Offer: ₹{{ o.offered_price }}</p>
+
+    <p>Status:
+        {% if o.status == 'accepted' %}
+            <span style="color:green;">Accepted</span>
+        {% elif o.status == 'pending' %}
+            <span style="color:orange;">Pending</span>
+        {% else %}
+            <span style="color:red;">Rejected</span>
+        {% endif %}
+    </p>
+
+    {% if o.status == "accepted" %}
+        <a href="{% url 'chat' o.id %}">
+            <button>Open Chat</button>
+        </a>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

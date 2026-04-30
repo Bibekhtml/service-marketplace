@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; justify-content:center;">
+
+<div class="card" style="width:400px; text-align:center;">
+
+    <h2 style="margin-bottom:20px;">Your Profile</h2>
+
+    <!-- Profile Image -->
+    {% if profile.profile_pic %}
+        <img src="{{ profile.profile_pic.url }}" 
+             style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+    {% else %}
+        <div style="
+            width:120px; height:120px; 
+            border-radius:50%; 
+            background:#e5e7eb; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center;
+            margin:auto;
+        ">
+            <span style="font-size:40px;">👤</span>
+        </div>
+    {% endif %}
+
+    <br>
+
+    <h3>{{ user.username }}</h3>
+    <p style="color:#6b7280;">{{ user.email }}</p>
+
+    <hr style="margin:20px 0;">
+
+    <!-- Verification -->
+    {% if profile.is_verified %}
+        <p style="
+            background:#d1fae5;
+            color:green;
+            padding:8px;
+            border-radius:6px;
+        ">
+            ✔ Verified Account
+        </p>
+    {% else %}
+        <a href="/send-otp/">
+            <button style="width:100%;">Verify Yourself</button>
+        </a>
+    {% endif %}
+
+    <br><br>
+
+    <!-- Actions -->
+    <a href="/update-profile/">
+        <button style="width:100%;">Update Profile</button>
+    </a>
+
+    <br><br>
+
+    <a href="/" style="font-size:13px; color:#6b7280;">
+        ⬅ Back to Home
+    </a>
+
+</div>
+
+</div>
+
+<!-- Alert -->
+{% if request.GET.verified %}
+<script>
+    alert("Your account is verified successfully!");
+</script>
+{% endif %}
+
+{% endblock %}

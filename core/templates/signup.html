@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+">
+
+<div class="card" style="width:350px; text-align:center;">
+
+    <h2 style="margin-bottom:20px;">Create Account</h2>
+
+    <p style="color:#6b7280; font-size:14px;">
+        Join the platform to start using services
+    </p>
+
+    <br>
+
+    {% if error %}
+        <p style="
+            background:#fee2e2;
+            color:red;
+            padding:8px;
+            border-radius:6px;
+            font-size:13px;
+        ">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <br>
+
+        <button type="submit" style="width:100%;">
+            Sign Up
+        </button>
+    </form>
+
+    <br>
+
+    <p style="font-size:13px;">
+        Already have an account?
+        <a href="/login/" style="color:#2563eb;">Login</a>
+    </p>
+
+</div>
+
+</div>
+
+{% endblock %}

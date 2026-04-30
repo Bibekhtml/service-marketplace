@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Offers on Your Services</h2>
+
+{% for o in offers %}
+<div class="card">
+
+    <p><b>{{ o.service.title }}</b></p>
+    <p>Customer: {{ o.user.username }}</p>
+    <p>Offer: ₹{{ o.offered_price }}</p>
+
+    <p>Status: {{ o.status }}</p>
+
+    {% if o.status == "pending" %}
+        <a href="{% url 'accept_offer' o.id %}">
+            <button>Accept</button>
+        </a>
+
+        <a href="{% url 'reject_offer' o.id %}">
+            <button style="background:red;">Reject</button>
+        </a>
+
+    {% elif o.status == "accepted" %}
+        <a href="{% url 'chat' o.id %}">
+            <button>Go to Chat</button>
+        </a>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+">
+
+<div class="card" style="width:350px; text-align:center;">
+
+    <h2 style="margin-bottom:15px;">Verify OTP</h2>
+
+    <p style="color:#6b7280; font-size:14px;">
+        Enter the 6-digit code sent to your email
+    </p>
+
+    <br>
+
+    {% if error %}
+        <p style="
+            background:#fee2e2;
+            color:red;
+            padding:8px;
+            border-radius:6px;
+            font-size:13px;
+        ">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form method="POST" action="/verify-otp/">
+        {% csrf_token %}
+        
+        <input type="hidden" name="email" value="{{ email }}">
+
+        <input 
+            type="text" 
+            name="otp" 
+            placeholder="Enter OTP"
+            maxlength="6"
+            required
+        >
+
+        <br>
+
+        <button type="submit" style="width:100%;">
+            Verify
+        </button>
+    </form>
+
+    <br>
+
+    <a href="/send-otp/" style="font-size:13px; color:#2563eb;">
+        Resend OTP
+    </a>
+
+</div>
+
+</div>
+
+{% endblock %}

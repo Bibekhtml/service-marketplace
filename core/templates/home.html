@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<div style="text-align:center; margin-bottom:40px;">
+    <h1 style="font-size:32px; font-weight:700;">Find the Best Services</h1>
+    <p style="color:#6b7280;">Connect with service providers and negotiate your price</p>
+</div>
+<form method="GET" style="text-align:center; margin-bottom:30px;">
+    <input 
+        type="text" 
+        name="q" 
+        placeholder="Search services..." 
+        style="
+            width:60%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        "
+    >
+    <button type="submit">Search</button>
+</form>
+
+<!-- SERVICE GRID -->
+<div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:30px;
+">
+
+{% for s in services %}
+<div class="card" style="
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+    position:relative;
+">
+
+    <!-- Title -->
+    <h3 style="margin-bottom:8px;">{{ s.title }}</h3>
+
+    <!-- Description -->
+    <p style="color:#6b7280; font-size:14px;">
+        {{ s.description|truncatewords:12 }}
+    </p>
+
+    <!-- Price -->
+    <div style="margin:15px 0;">
+        <span style="
+            font-size:20px;
+            font-weight:bold;
+            color:#2563eb;
+        ">
+            ₹{{ s.price }}
+        </span>
+    </div>
+
+    <!-- Provider -->
+    <p style="font-size:12px; color:#9ca3af;">
+        👤 {{ s.provider.username }}
+    </p>
+
+    <!-- Button -->
+    <a href="/offer/{{ s.id }}/">
+        <button style="
+            width:100%;
+            margin-top:15px;
+        ">
+            Make Offer
+        </button>
+    </a>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- CTA BUTTON -->
+<div style="text-align:center; margin-top:40px;">
+    <a href="/add-service/">
+        <button style="
+            padding:14px 22px;
+            font-size:16px;
+            border-radius:10px;
+        ">
+            + Provide a Service
+        </button>
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:80vh;
+">
+
+<div class="card" style="width:400px; text-align:center;">
+
+    <h2 style="margin-bottom:15px;">Make an Offer</h2>
+
+    <p style="color:#6b7280; font-size:14px;">
+        Negotiate your price with the service provider
+    </p>
+
+    <hr style="margin:15px 0;">
+
+    <h3>{{ service.title }}</h3>
+
+    <p style="color:#9ca3af; font-size:13px;">
+        Original Price
+    </p>
+
+    <p style="font-size:20px; font-weight:bold; color:#2563eb;">
+        ₹{{ service.price }}
+    </p>
+
+    <form method="POST" style="margin-top:15px;">
+        {% csrf_token %}
+
+        <input 
+            type="number" 
+            name="price" 
+            placeholder="Enter your offer price"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit" style="width:100%;">
+            Submit Offer
+        </button>
+    </form>
+
+</div>
+
+</div>
+
+{% endblock %}
